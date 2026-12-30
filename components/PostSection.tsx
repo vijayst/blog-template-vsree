@@ -14,7 +14,7 @@ export function PostSection({
 
   return (
     <section className="pt-6">
-      <h2 className="text-2xl font-bold text-gray-900 mb-4">{title}</h2>
+      <h2 className="mb-4 font-display text-2xl font-extrabold tracking-tight text-ink">{title}</h2>
       <PostsGrid posts={posts} viewMoreHref={viewMoreHref} />
     </section>
   );

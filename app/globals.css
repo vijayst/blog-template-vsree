@@ -1,32 +1,41 @@
 @import "tailwindcss";
 @import "@radix-ui/themes/styles.css";
 
-:root {
-  --background: #f7f3ea;
-  --foreground: #1c1917;
+@theme inline {
+  --color-brand: #5433ff;
+  --color-brand-dark: #3d12c9;
+  --color-brand-tint: #f0eaff;
+  --color-ink: #111827;
+  --color-paper: #f5f3ff;
+  --color-coral: #ff785a;
+  --color-mint: #34d399;
+  --font-sans: var(--font-sans-body);
+  --font-display: var(--font-display-face);
 }
 
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-} */
+:root {
+  --background: #f5f3ff;
+  --foreground: #111827;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: var(--font-inter), Inter, Arial, Helvetica, sans-serif;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font-family: var(--font-sans-body), Inter, Arial, Helvetica, sans-serif;
 }
 
 .back-image {
-  background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+  background: linear-gradient(135deg, #ffffff, #f5f3ff 45%, #eae6ff);
   top: 0;
   left: 0;
-  height: 100%; /* Ensure it covers the full page */
+  height: 100%;
   width: 100%;
   position: absolute;
-  z-index: -1; /* Push it behind other content */
+  z-index: -1;
 }
 
 .docs {
@@ -72,34 +81,16 @@ body {
    Core layout – keep the reading column at a comfortable width
    ------------------------------------------------------------------ */
 .message {
-  /* Center the post and limit the line-length */
   max-width: 720px;
   margin: 2rem auto;
   padding: 0;
-  font-family: var(--font-inter), Inter, system-ui, -apple-system, BlinkMacSystemFont,
+  font-family: var(--font-sans-body), Inter, system-ui, -apple-system, BlinkMacSystemFont,
                "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 1.1875rem;
-  line-height: 1.7;
-  color: var(--txt-primary, #1c1917);
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: var(--txt-primary, #334155);
   background-color: transparent;
 }
-
-/* ------------------------------------------------------------------
-   Dark‑mode support (prefers‑color‑scheme)
-   ------------------------------------------------------------------ */
-/*
-@media (prefers-color-scheme: dark) {
-  .message {
-    --bg-primary: #1e1e1e;
-    --txt-primary: #e4e4e4;
-    --txt-muted: #a8a8a8;
-    --link: #58a6ff;
-    --border: #333;
-    --blockquote-bg: #2a2a2a;
-    --code-bg: #2d2d2d;
-  }
-}
-*/
 
 /* ------------------------------------------------------------------
    Headings – visual hierarchy + anchor link helper
@@ -112,20 +103,21 @@ body {
 .message h6 {
   margin-top: 2.5rem;
   margin-bottom: .8rem;
-  line-height: 1.3;
-  font-weight: 600;
-  color: var(--txt-primary);
-  scroll-margin-top: 4rem;      /* avoids hidden heading when jumped to */
+  line-height: 1.25;
+  font-weight: 800;
+  font-family: var(--font-display-face), "Plus Jakarta Sans", Inter, sans-serif;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+  scroll-margin-top: 5rem;
 }
 
 .message h1 { font-size: 2.25rem; }
-.message h2 { font-size: 1.875rem; }
-.message h3 { font-size: 1.5rem; }
-.message h4 { font-size: 1.25rem; }
-.message h5 { font-size: 1.125rem; }
+.message h2 { font-size: 1.75rem; }
+.message h3 { font-size: 1.4rem; }
+.message h4 { font-size: 1.2rem; }
+.message h5 { font-size: 1.1rem; }
 .message h6 { font-size: 1rem; }
 
-/* optional: tiny “#” link that appears on hover */
 .message h1 a,
 .message h2 a,
 .message h3 a,
@@ -152,28 +144,34 @@ body {
   margin: 0 0 1.4rem;
 }
 
-/* Inline code */
+.message strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
 .message p code,
 .message li code,
 .message td code {
-  background: var(--code-bg, #f6f8fa);
-  color: #c7254e;
-  padding: .15em .35em;
-  border-radius: 4px;
+  background: var(--code-bg, #f0eaff);
+  color: #3d12c9;
+  padding: .15em .4em;
+  border-radius: 6px;
   font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-size: .92em;
+  font-size: .9em;
 }
 
 /* ------------------------------------------------------------------
    Links
    ------------------------------------------------------------------ */
 .message a {
-  color: var(--link, #0066cc);
+  color: var(--link, #5433ff);
+  font-weight: 500;
   text-decoration: underline;
+  text-underline-offset: 4px;
   transition: color .15s ease-in-out;
 }
 .message a:hover {
-  color: var(--link-hover, #004999);
+  color: var(--link-hover, #3d12c9);
 }
 
 /* ------------------------------------------------------------------
@@ -181,23 +179,37 @@ body {
    ------------------------------------------------------------------ */
 .message ul,
 .message ol {
-  margin: 0 0 1.4rem 1.75rem;
+  margin: 0 0 1.4rem 1.5rem;
   padding-left: 0;
 }
+.message ul {
+  list-style-type: disc;
+}
+.message ol {
+  list-style-type: decimal;
+}
 .message li {
-  margin-bottom: .4rem;
+  margin-bottom: .45rem;
+  padding-left: .25rem;
+}
+.message li::marker {
+  color: #5433ff;
 }
 
 /* ------------------------------------------------------------------
-   Blockquote – call‑out style
+   Blockquote – call-out style
    ------------------------------------------------------------------ */
 .message blockquote {
   margin: 1.6rem 0;
-  padding: .8rem 1.2rem;
-  border-left: 4px solid #6c71c4;
-  background: var(--blockquote-bg, #f8f9fa);
-  color: var(--txt-muted, #555);
+  padding: 1rem 1.25rem;
+  border-left: 4px solid #5433ff;
+  border-radius: 0 1rem 1rem 0;
+  background: var(--blockquote-bg, #f0eaff);
+  color: #334155;
   font-style: italic;
+}
+.message blockquote p:last-child {
+  margin-bottom: 0;
 }
 
 /* ------------------------------------------------------------------
@@ -205,7 +217,7 @@ body {
    ------------------------------------------------------------------ */
 .message hr {
   border: 0;
-  border-top: 1px solid var(--border, #ddd);
+  border-top: 1px solid var(--border, #e7e5e4);
   margin: 2.5rem 0;
 }
 
@@ -217,10 +229,9 @@ body {
   height: auto;
   display: block;
   margin: 1.6rem auto;
-  border-radius: 4px;
+  border-radius: 1rem;
 }
 
-/* If you wrap an image + caption inside <figure> */
 .message figure {
   margin: 1.6rem 0;
   text-align: center;
@@ -228,7 +239,7 @@ body {
 .message figure img { margin-bottom: .5rem; }
 .message figure figcaption {
   font-size: .9rem;
-  color: var(--txt-muted);
+  color: #64748b;
 }
 
 /* ------------------------------------------------------------------
@@ -237,6 +248,9 @@ body {
 .message .table-wrapper {
   overflow-x: auto;
   margin: 1.6rem 0;
+  border: 1px solid #e7e5e4;
+  border-radius: 1rem;
+  background: #fff;
 }
 .message table {
   width: 100%;
@@ -246,22 +260,27 @@ body {
 .message th,
 .message td {
   padding: .75rem 1rem;
-  border: 1px solid var(--border, #e2e2e2);
+  border-bottom: 1px solid #e7e5e4;
+}
+.message tr:last-child td {
+  border-bottom: 0;
 }
 .message th {
-  background: #f1f3f5;
-  font-weight: 600;
+  background: #f0eaff;
+  color: #111827;
+  font-weight: 700;
   text-align: left;
 }
 
 /* ------------------------------------------------------------------
-   Code blocks – syntax‑highlight friendly (no JS required)
+   Code blocks – syntax-highlight friendly
    ------------------------------------------------------------------ */
 .message pre {
-  background: var(--code-bg, #f6f8fa);
-  padding: 1rem;
+  background: var(--code-bg, #f8fafc);
+  border: 1px solid #e2e8f0;
+  padding: 1rem 1.1rem;
   overflow-x: auto;
-  border-radius: 6px;
+  border-radius: 1rem;
   margin: 1.6rem 0;
 }
 .message pre code {
@@ -269,23 +288,30 @@ body {
   color: inherit;
   padding: 0;
   border-radius: 0;
+  font-size: .9em;
 }
 
-/* ------------------------------------------------------------------
-   Inline utilities (optional)
-   ------------------------------------------------------------------ */
 .message .center { text-align: center; }
 .message .right  { text-align: right; }
-.message .small  { font-size: .85em; color: var(--txt-muted); }
+.message .small  { font-size: .85em; color: #64748b; }
 
-/* ------------------------------------------------------------------
-   Responsive tweaks – tighten margins on very small screens
-   ------------------------------------------------------------------ */
+.radix-themes {
+  --accent-9: #5433ff;
+  --accent-10: #3d12c9;
+}
+
 @media (max-width: 480px) {
   .message {
     padding: 0;
     margin: 1.4rem auto;
+    font-size: 1.0625rem;
   }
-  .message h1 { font-size: 1.9rem; }
-  .message h2 { font-size: 1.6rem; }
+  .message h1 { font-size: 1.85rem; }
+  .message h2 { font-size: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

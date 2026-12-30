@@ -1,9 +1,10 @@
 import { blogPath } from "@/lib/blog-path";
 import "./globals.css";
 import "react-toastify/dist/ReactToastify.css";
+import "highlight.js/styles/github.css";
 import { Theme } from "@radix-ui/themes";
 import Script from "next/script";
-import { Inter } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { getSettings } from "@/lib/utils";
 import { Metadata, ResolvingMetadata } from "next";
 import { RecaptchaScript } from "@/components/RecaptchaScript";
@@ -12,8 +13,13 @@ export const dynamic = "force-dynamic";
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-inter",
-  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-sans-body",
+});
+
+const display = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-display-face",
+  weight: ["600", "700", "800"],
 });
 
 export async function generateMetadata(
@@ -36,12 +42,13 @@ export default async function RootLayout({
   const { analyticsId, adsenseId } = await getSettings();
   
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${display.variable} h-full antialiased`}>
       <head>
         <meta
           name="viewport"
           content="width=device-width, initial-scale=1.0"
         ></meta>
+        <meta name="theme-color" content="#5E2BFF" />
         {adsenseId && (
           <script
             async
@@ -53,6 +60,11 @@ export default async function RootLayout({
           rel="apple-touch-icon"
           sizes="180x180"
           href={blogPath("/images/apple-touch-icon.png")}
+        />
+        <link
+          rel="icon"
+          type="image/svg+xml"
+          href={blogPath("/images/icon.svg")}
         />
         <link
           rel="icon"
@@ -68,7 +80,7 @@ export default async function RootLayout({
         />
         <link rel="manifest" href={blogPath("/site.webmanifest")} />
       </head>
-      <body className={`${inter.variable} antialiased`}>
+      <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
         <RecaptchaScript />
         {analyticsId && (
           <>
@@ -87,7 +99,7 @@ export default async function RootLayout({
             </Script>
           </>
         )}
-        <Theme>{children}</Theme>
+        <Theme accentColor="violet" grayColor="slate" radius="large">{children}</Theme>
       </body>
     </html>
   );
