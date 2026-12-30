@@ -52,10 +52,10 @@ export default async function Page() {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">
+          <h1 className="mb-2 font-display text-2xl font-extrabold text-ink">
             Unable to load blog
           </h1>
-          <p className="text-gray-600">
+          <p className="text-slate-600">
             Please try again later
           </p>
         </div>

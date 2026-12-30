@@ -6,20 +6,20 @@ import { Button } from "@/components/Button";
 export function PostCard({ post }: { post: BlogPost }) {
   return (
     <Link href={`/${post.slug}`} className="block h-full">
-      <div className="h-full flex flex-col border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow p-5 bg-white">
-        <h2 className="text-lg font-bold text-gray-900 line-clamp-2 mb-2">
+      <div className="flex h-full flex-col rounded-3xl border border-stone-200 bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-shadow hover:shadow-sm">
+        <h2 className="mb-2 line-clamp-2 font-display text-lg font-bold text-ink">
           {post.title}
         </h2>
-        <div className="text-gray-600 text-sm flex-1 overflow-hidden">
+        <div className="flex-1 overflow-hidden text-sm text-slate-600">
           <div
-            className="message p-0 m-0"
+            className="message m-0 p-0"
             style={{ maxWidth: "none", margin: 0 }}
             dangerouslySetInnerHTML={{
               __html: md.render(post.description ?? ""),
             }}
           />
         </div>
-        <div className="flex justify-end mt-4">
+        <div className="mt-4 flex justify-end">
           <Button size="1">Read More &gt;</Button>
         </div>
       </div>

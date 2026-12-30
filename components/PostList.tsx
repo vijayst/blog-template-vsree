@@ -35,16 +35,19 @@ function excerpt(description?: string) {
 
 export function PostList({ posts }: { posts: BlogPost[] }) {
   return (
-    <ol>
+    <ol className="grid gap-5">
       {posts.map((post) => {
         const date = toDate(post.createdTime);
         const summary = excerpt(post.description);
         return (
-          <li key={post.slug} className="border-b border-[#e6dfd2]">
-            <Link href={`/${post.slug}`} className="group flex items-start gap-4 py-6 sm:gap-6 sm:py-8">
+          <li key={post.slug}>
+            <Link
+              href={`/${post.slug}`}
+              className="group flex items-start gap-4 rounded-3xl border border-stone-200 bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition hover:border-brand/20 hover:shadow-sm sm:gap-6 sm:p-6"
+            >
               <div
                 aria-hidden="true"
-                className="relative mt-1 flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#efe6d8] text-stone-400 sm:h-32 sm:w-44"
+                className="relative mt-1 flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-brand-tint text-brand sm:h-32 sm:w-44"
               >
                 {post.coverImage ? (
                   <Image src={blogPath(post.coverImage)} alt="" fill unoptimized className="object-cover" />
@@ -56,16 +59,16 @@ export function PostList({ posts }: { posts: BlogPost[] }) {
                 {date && (
                   <time
                     dateTime={date.toISOString()}
-                    className="text-sm font-medium uppercase tracking-[0.16em] text-stone-400"
+                    className="text-xs font-semibold uppercase tracking-widest text-brand"
                   >
                     {formatDate(post.createdTime)}
                   </time>
                 )}
-                <h2 className="mt-2 text-xl font-semibold tracking-tight text-stone-950 transition-colors group-hover:text-indigo-700 sm:text-3xl">
+                <h2 className="mt-2 font-display text-xl font-bold tracking-tight text-ink transition-colors group-hover:text-brand sm:text-2xl">
                   {post.title}
                 </h2>
                 {summary && (
-                  <p className="mt-3 line-clamp-2 max-w-2xl text-base sm:text-lg leading-relaxed text-stone-600">
+                  <p className="mt-3 line-clamp-2 max-w-2xl text-base leading-relaxed text-slate-600">
                     {summary}
                   </p>
                 )}
@@ -86,12 +89,14 @@ export function PostIndex({
   posts: BlogPost[];
 }) {
   return (
-    <div className="mx-auto w-full max-w-3xl px-6 pb-12">
-      <h1 className={title === "Recents" ? "sr-only" : "pt-8 text-3xl font-semibold tracking-tight text-stone-950 sm:text-4xl"}>
+    <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
+      <h1 className={title === "Recents" ? "sr-only" : "mb-6 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl"}>
         {title}
       </h1>
       {posts.length === 0 ? (
-        <p className="pt-8 text-lg text-stone-500">No posts yet.</p>
+        <p className="rounded-3xl border border-stone-200 bg-white px-6 py-10 text-lg text-slate-500">
+          No posts yet.
+        </p>
       ) : (
         <PostList posts={posts} />
       )}

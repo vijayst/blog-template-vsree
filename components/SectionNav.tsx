@@ -19,7 +19,7 @@ export function SectionNav() {
   const pathname = normalizePath(usePathname() ?? "/");
 
   return (
-    <nav className="flex shrink-0 items-center rounded-full bg-[#efe6d8] p-1">
+    <nav className="flex shrink-0 items-center rounded-full bg-white p-1 shadow-sm ring-1 ring-stone-200">
       {NAV_LINKS.map((link) => {
         const active =
           link.href === "/" ? (pathname === "/" || pathname === "/recent") : pathname === link.href;
@@ -28,10 +28,10 @@ export function SectionNav() {
             key={link.href}
             href={link.href}
             aria-current={active ? "page" : undefined}
-            className={`rounded-full px-4 py-2 text-base font-medium transition-colors ${
+            className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
               active
-                ? "bg-[#fffdf8] text-stone-950 shadow-sm"
-                : "text-stone-500 hover:text-stone-900"
+                ? "bg-brand text-white shadow-sm"
+                : "text-slate-600 hover:text-ink"
             }`}
           >
             {link.label}

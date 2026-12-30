@@ -49,31 +49,32 @@ function CommentItem({ comment, onReply, depth = 0 }: CommentItemProps) {
   const displayName = comment.commenterName || "Anonymous";
 
   return (
-    <div className={`mb-4 ${depth > 0 ? 'ml-8 pl-4 border-l-2 border-gray-200' : ''}`}>
-      <div className="bg-gray-50 rounded-lg p-4">
-        <div className="flex items-center justify-between mb-2">
+    <div className={`mb-4 ${depth > 0 ? 'ml-8 border-l-2 border-brand/15 pl-4' : ''}`}>
+      <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+        <div className="mb-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-gray-900">{displayName}</span>
+            <span className="font-semibold text-ink">{displayName}</span>
             {comment.fromAdmin && (
-              <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-medium">
+              <span className="rounded-full bg-brand-tint px-2 py-1 text-xs font-medium text-brand-dark">
                 Admin
               </span>
             )}
             {comment.editedByAdmin && (
-              <span className="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full font-medium">
+              <span className="rounded-full bg-[#fff6c1] px-2 py-1 text-xs font-medium text-amber-800">
                 Edited
               </span>
             )}
           </div>
-          <span className="text-sm text-gray-500">{formattedDate}</span>
+          <span className="text-sm text-slate-500">{formattedDate}</span>
         </div>
         <div
-          className="text-gray-700 prose prose-sm max-w-none mb-3"
+          className="message mb-3 max-w-none p-0 text-slate-700"
+          style={{ margin: 0, fontSize: "0.95rem" }}
           dangerouslySetInnerHTML={{ __html: md.render(comment.text) }}
         />
         <button
           onClick={() => onReply(comment.id)}
-          className="text-sm text-blue-600 hover:text-blue-800 font-medium transition-colors"
+          className="text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
         >
           Reply
         </button>
@@ -94,7 +95,7 @@ function CommentItem({ comment, onReply, depth = 0 }: CommentItemProps) {
               {depth >= 2 && (
                 <button
                   onClick={() => setIsExpanded(false)}
-                  className="text-sm text-gray-500 hover:text-gray-700 mt-2"
+                  className="mt-2 text-sm text-slate-500 hover:text-ink"
                 >
                   Show less
                 </button>
@@ -103,7 +104,7 @@ function CommentItem({ comment, onReply, depth = 0 }: CommentItemProps) {
           ) : (
             <button
               onClick={() => setIsExpanded(true)}
-              className="text-sm text-gray-500 hover:text-gray-700"
+              className="text-sm text-slate-500 hover:text-ink"
             >
               {comment.replies!.length} {comment.replies!.length === 1 ? 'reply' : 'replies'}
             </button>
@@ -324,12 +325,12 @@ export function CommentsSection({ postId }: CommentsSectionProps) {
 
   if (loading) {
     return (
-      <div className="max-w-[768px] w-full mx-auto mt-12 px-6">
+      <div className="mx-auto mt-8 w-full max-w-3xl px-4 sm:px-6">
         <div className="animate-pulse">
-          <div className="h-6 bg-gray-200 rounded w-1/4 mb-4"></div>
+          <div className="mb-4 h-6 w-1/4 rounded-full bg-brand-tint"></div>
           <div className="space-y-4">
-            <div className="h-20 bg-gray-200 rounded"></div>
-            <div className="h-20 bg-gray-200 rounded"></div>
+            <div className="h-20 rounded-2xl bg-white"></div>
+            <div className="h-20 rounded-2xl bg-white"></div>
           </div>
         </div>
       </div>
@@ -337,20 +338,20 @@ export function CommentsSection({ postId }: CommentsSectionProps) {
   }
 
   return (
-    <div className="max-w-[768px] w-full mx-auto mt-12 px-6">
-      <div className="border-t border-gray-300 pt-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">
+    <div className="mx-auto mt-8 w-full max-w-3xl px-4 sm:px-6">
+      <div className="rounded-3xl border border-stone-200 bg-white px-5 py-8 shadow-sm sm:px-8">
+        <h2 className="mb-6 font-display text-2xl font-extrabold tracking-tight text-ink">
           Comments ({comments.length})
         </h2>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4">
+          <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-700">
             {error}
           </div>
         )}
 
         {recaptchaError && (
-          <div className="bg-yellow-50 border border-yellow-200 text-yellow-700 px-4 py-3 rounded-lg mb-4">
+          <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-amber-800">
             {recaptchaError}
           </div>
         )}
@@ -358,14 +359,14 @@ export function CommentsSection({ postId }: CommentsSectionProps) {
         {/* Comment Form */}
         <form onSubmit={handleSubmitComment} className="mb-8">
           {replyingTo && (
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4 flex items-center justify-between">
-              <span className="text-sm text-blue-700">
+            <div className="mb-4 flex items-center justify-between rounded-xl bg-brand-tint p-3">
+              <span className="text-sm text-brand-dark">
                 Replying to a comment
               </span>
               <button
                 type="button"
                 onClick={handleCancelReply}
-                className="text-sm text-blue-600 hover:text-blue-800 font-medium"
+                className="text-sm font-semibold text-brand hover:text-brand-dark"
               >
                 Cancel
               </button>
@@ -373,7 +374,7 @@ export function CommentsSection({ postId }: CommentsSectionProps) {
           )}
 
           <div className="mb-4">
-            <label htmlFor="commenterName" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="commenterName" className="mb-2 block text-sm font-medium text-slate-700">
               Name (optional)
             </label>
             <input
@@ -381,14 +382,14 @@ export function CommentsSection({ postId }: CommentsSectionProps) {
               id="commenterName"
               value={commenterName}
               onChange={(e) => setCommenterName(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+              className="w-full rounded-xl border border-slate-200 bg-paper px-4 py-2 transition-all focus:border-transparent focus:ring-2 focus:ring-brand/30"
               placeholder="Your name"
             />
           </div>
 
           <div className="mb-4">
-            <label htmlFor="commentText" className="block text-sm font-medium text-gray-700 mb-2">
-              Comment <span className="text-gray-400">(Markdown supported)</span>
+            <label htmlFor="commentText" className="mb-2 block text-sm font-medium text-slate-700">
+              Comment <span className="text-slate-400">(Markdown supported)</span>
             </label>
             <textarea
               id="commentText"
@@ -396,7 +397,7 @@ export function CommentsSection({ postId }: CommentsSectionProps) {
               onChange={(e) => setCommentText(e.target.value)}
               rows={4}
               required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
+              className="w-full resize-none rounded-xl border border-slate-200 bg-paper px-4 py-2 transition-all focus:border-transparent focus:ring-2 focus:ring-brand/30"
               placeholder="Write your comment..."
             />
           </div>
@@ -406,7 +407,7 @@ export function CommentsSection({ postId }: CommentsSectionProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+            className="rounded-full bg-brand px-6 py-2 font-semibold text-white shadow-sm transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-slate-400"
           >
             {submitting ? 'Posting...' : 'Post Comment'}
           </button>
@@ -414,7 +415,7 @@ export function CommentsSection({ postId }: CommentsSectionProps) {
 
         {/* Comments List */}
         {comments.length === 0 ? (
-          <div className="text-center text-gray-500 py-8">
+          <div className="py-8 text-center text-slate-500">
             No comments yet. Be the first to comment!
           </div>
         ) : (

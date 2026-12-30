@@ -20,32 +20,31 @@ export function PostContent({
   description?: string;
   createdAt?: number | string | { _seconds: number; _nanoseconds: number };
 }) {
-  const [formattedDate, setFormattedDate] = useState<{ month: string; day: number } | null>(null);
+  const [formattedDate, setFormattedDate] = useState<string | null>(null);
   const [isValidDate, setIsValidDate] = useState(false);
 
   useEffect(() => {
-    // Handle different timestamp formats (number, string, or Firebase Timestamp)
     let date: Date | null = null;
     if (createdAt) {
       if (typeof createdAt === 'object' && '_seconds' in createdAt) {
-        // Firebase Timestamp format
         const timestamp = createdAt as { _seconds: number; _nanoseconds: number };
         date = new Date(timestamp._seconds * 1000 + timestamp._nanoseconds / 1000000);
       } else if (typeof createdAt === 'string') {
-        // String timestamp
         date = new Date(parseInt(createdAt));
       } else if (typeof createdAt === 'number') {
-        // Number timestamp
         date = new Date(createdAt);
       }
     }
     
     if (date && !isNaN(date.getTime())) {
       setIsValidDate(true);
-      setFormattedDate({
-        month: date.toLocaleString('default', { month: 'short', year: 'numeric' }),
-        day: date.getDate()
-      });
+      setFormattedDate(
+        date.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        })
+      );
     } else {
       setIsValidDate(false);
       setFormattedDate(null);
@@ -53,34 +52,32 @@ export function PostContent({
   }, [createdAt]);
 
   return (
-    <div className="px-6 pt-4">
-      <div className="py-2 border-b border-gray-300 flex items-center">
+    <article className="px-4 pt-8 sm:px-6">
+      <div className="rounded-3xl border border-brand/10 bg-white px-5 py-8 shadow-sm sm:px-10 sm:py-10">
         {isValidDate && formattedDate && (
-          <div className="mr-4 flex flex-col items-center bg-[#efe6d8] rounded-lg p-2 min-w-[88px]">
-            <div className="text-sm text-stone-600 uppercase font-medium pb-1 border-b border-[#e0d6c6]">
-              {formattedDate.month}
-            </div>
-            <div className="text-3xl font-bold text-stone-950 pt-1">
-              {formattedDate.day}
-            </div>
-          </div>
+          <p className="text-xs font-semibold uppercase tracking-widest text-brand">
+            {formattedDate}
+          </p>
         )}
-        <span className="font-bold text-stone-950 text-2xl min-[480px]:text-3xl lg:text-4xl">
+        <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-5xl">
           {title}
-        </span>
+        </h1>
+        {author && <p className="mt-4 text-sm font-medium text-slate-600">By {author}</p>}
+        {description && (
+          <p className="mt-4 text-lg leading-8 text-slate-600">
+            {description}
+          </p>
+        )}
+        {coverImage && /^(?:\/(?!\/)|https?:\/\/)/.test(coverImage) && (
+          <Image src={blogPath(coverImage)} alt="" width={1200} height={630} unoptimized
+            className="mt-6 h-auto w-full rounded-2xl" />
+        )}
+        <div
+          className="message mt-2"
+          style={{ margin: "1.5rem 0 0", maxWidth: "none" }}
+          dangerouslySetInnerHTML={{ __html: md.render(content ?? "No content") }}
+        />
       </div>
-      {author && <p className="mt-3 text-stone-700">By {author}</p>}
-      {coverImage && /^(?:\/(?!\/)|https?:\/\/)/.test(coverImage) && (
-        <Image src={blogPath(coverImage)} alt="" width={1200} height={630} unoptimized
-          className="mt-5 h-auto w-full rounded-xl" />
-      )}
-      <p className="italic text-stone-600 text-lg mt-3 mb-6">
-        {description}
-      </p>
-      <div
-        className="py-6 message"
-        dangerouslySetInnerHTML={{ __html: md.render(content ?? "No content") }}
-      />
-    </div>
+    </article>
   );
 }

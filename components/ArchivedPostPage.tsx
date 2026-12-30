@@ -31,11 +31,11 @@ export function ArchivedPostPage({
   }, [id]);
 
   if (error) {
-    return <div className="max-w-[768px] w-full mx-auto p-8 text-center">Failed to load post.</div>;
+    return <div className="mx-auto w-full max-w-3xl p-8 text-center text-slate-600">Failed to load post.</div>;
   }
 
   if (!post) {
-    return <div className="max-w-[768px] w-full mx-auto p-8 text-center">Loading...</div>;
+    return <div className="mx-auto w-full max-w-3xl p-8 text-center text-slate-600">Loading...</div>;
   }
 
   return (

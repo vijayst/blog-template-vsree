@@ -31,7 +31,7 @@ export function PostPage({
 
   return (
     <Layout blogName={blogName} description={blogDescription} backHref={backHref}>
-      <div className="mx-auto w-full max-w-3xl">
+      <div className="mx-auto w-full max-w-3xl pb-8">
         <PostContent author={author} coverImage={coverImage} content={content} title={title} description={description} createdAt={createdAt} />
         {postId && <CommentsSection postId={postId} />}
       </div>
