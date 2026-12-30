@@ -2,7 +2,7 @@
 slug: what-to-do-after-your-first-digital-sat-practice-test
 title: What to Do After Your First Digital SAT Practice Test
 description: Use this 20-minute review to figure out why you missed a question, spot a pattern, and choose what to practice tomorrow.
-author: VSree
+author: Vijay Thirugnanam
 coverImage: /posts/images/c982d7384534d64e54a4a3370c70275d960737099ac07e3559d972c31ff6c28c.webp
 createdTime: 2026-12-30T16:37:59.067Z
 updatedTime: 2026-12-30T16:37:59.067Z
